@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil - Mon Application</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 60px 40px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #666;
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .features {
+            margin-top: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+
+        .feature {
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .feature:hover {
+            background: #e9ecef;
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .feature-title {
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .feature-desc {
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Bienvenue!</h1>
+        <p>Bienvenue sur mon application Express. Cette page d'accueil moderne vous présente les fonctionnalités disponibles.</p>
+        
+        <div class="buttons">
+            <button class="btn btn-primary" onclick="fetchUser()">Voir le profil</button>
+            <a href="/api" class="btn btn-secondary">Documentation API</a>
+        </div>
+
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">⚡</div>
+                <div class="feature-title">Rapide</div>
+                <div class="feature-desc">Performance optimale</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🔒</div>
+                <div class="feature-title">Sécurisé</div>
+                <div class="feature-desc">Protection des données</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📱</div>
+                <div class="feature-title">Responsive</div>
+                <div class="feature-desc">Sur tous les écrans</div>
+            </div>
+        </div>
+
+        <div id="userInfo" style="margin-top: 30px; padding: 20px; background: #f8f9fa; border-radius: 10px; display: none;">
+            <h3 style="color: #333; margin-bottom: 10px;">Informations utilisateur</h3>
+            <div id="userData"></div>
+        </div>
+    </div>
+
+    <script>
+        async function fetchUser() {
+            try {
+                const response = await fetch('/user');
+                const data = await response.json();
+                
+                const userInfo = document.getElementById('userInfo');
+                const userData = document.getElementById('userData');
+                
+                userData.innerHTML = `
+                    <p style="color: #666; margin: 5px 0;"><strong>Nom:</strong> ${data.name}</p>
+                    <p style="color: #666; margin: 5px 0;"><strong>Rôle:</strong> ${data.role}</p>
+                    <p style="color: #666; margin: 5px 0;"><strong>Status:</strong> ${data.status}</p>
+                `;
+                
+                userInfo.style.display = 'block';
+            } catch (error) {
+                console.error('Erreur lors de la récupération des données:', error);
+                alert('Erreur lors de la récupération des données utilisateur');
+            }
+        }
+    </script>
+</body>
+</html>
